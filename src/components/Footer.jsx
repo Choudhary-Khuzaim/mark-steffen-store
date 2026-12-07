@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { AMAZON_AUTHOR_SEARCH, AUTHOR_SITES } from '../data/sites'
 
 const LINK_COLUMNS = [
   {
@@ -93,16 +94,30 @@ function Footer() {
               Mark H. Steffen
             </p>
             <p className="mt-4 max-w-xs font-sans text-sm leading-relaxed text-white/65">
-              Books, signed editions and gifts on creation, purpose and destiny.
+              Book purchases are on Amazon. Mark&apos;s websites explain the
+              author and books in more depth.
             </p>
-            <a
-              href="https://authormarksteffen.com"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-8 inline-flex rounded-full border border-white/80 px-5 py-3 font-sans text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-[#121015]"
-            >
-              Companion Site: authormarksteffen.com
-            </a>
+            <div className="mt-6 flex flex-col items-start gap-3">
+              {AUTHOR_SITES.map((site) => (
+                <a
+                  key={site.id}
+                  href={site.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex rounded-full border border-white/80 px-5 py-3 font-sans text-xs font-bold uppercase tracking-[0.12em] text-white transition hover:bg-white hover:text-[#121015]"
+                >
+                  {site.label}
+                </a>
+              ))}
+              <a
+                href={AMAZON_AUTHOR_SEARCH}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex rounded-full bg-[#fc783c] px-5 py-3 font-sans text-xs font-bold uppercase tracking-[0.12em] text-[#121015] transition hover:bg-white"
+              >
+                Buy Books on Amazon
+              </a>
+            </div>
           </div>
 
           {LINK_COLUMNS.map((column) => (

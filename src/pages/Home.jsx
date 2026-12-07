@@ -6,6 +6,7 @@ import SignedCollector from '../components/home/SignedCollector'
 import DarkBanner from '../components/home/DarkBanner'
 import BundleBuilder from '../components/home/BundleBuilder'
 import ExtrasRow from '../components/home/ExtrasRow'
+import AuthorSitesBand from '../components/home/AuthorSitesBand'
 import Reviews from '../components/home/Reviews'
 
 function Home() {
@@ -19,6 +20,7 @@ function Home() {
       <DarkBanner />
       <BundleBuilder />
       <ExtrasRow />
+      <AuthorSitesBand />
       <Reviews />
     </>
   )

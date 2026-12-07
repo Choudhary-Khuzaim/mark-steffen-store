@@ -14,11 +14,12 @@ import {
 import CompleteSet from '../components/product/CompleteSet'
 import { useCart } from '../context/CartContext'
 import { getProduct } from '../data/products'
+import { AMAZON_BOOKS, AUTHOR_SITES } from '../data/sites'
 
 const FEATURES = [
   { icon: Truck, text: 'Free shipping on orders over $75' },
   { icon: Package, text: 'Ships in 2–4 business days' },
-  { icon: ShoppingBag, text: 'Prefer Amazon? Find us there too' },
+  { icon: ShoppingBag, text: 'Book purchases also available on Amazon' },
 ]
 
 const REVIEWS = [
@@ -317,6 +318,17 @@ function Product() {
               Buy with Shop Pay
             </button>
 
+            {AMAZON_BOOKS[product.id] && (
+              <a
+                href={AMAZON_BOOKS[product.id].href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 flex w-full items-center justify-center border-2 border-pure-black bg-white py-4 font-display text-lg tracking-[0.14em] text-pure-black transition hover:bg-pure-black hover:text-white"
+              >
+                {AMAZON_BOOKS[product.id].label}
+              </a>
+            )}
+
             <ul className="mt-8 space-y-3">
               {FEATURES.map(({ icon: Icon, text }) => (
                 <li
@@ -340,6 +352,28 @@ function Product() {
                 {product.about.map((paragraph) => (
                   <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                 ))}
+              </div>
+              <div className="mt-6 rounded-none border border-pure-black/10 bg-white p-5 sm:p-6">
+                <p className="font-display text-sm tracking-[0.12em] text-pure-black/55">
+                  Want more on the author and books?
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-pure-black/70">
+                  Book purchases are on Amazon. These sites explain Mark and the
+                  manuscripts in more depth.
+                </p>
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                  {AUTHOR_SITES.map((site) => (
+                    <a
+                      key={site.id}
+                      href={site.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center border border-pure-black/20 px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-[0.14em] text-pure-black transition hover:border-pure-black hover:bg-pure-black hover:text-white"
+                    >
+                      {site.label}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { IMAGES } from '../data/images'
+import { AMAZON_AUTHOR_SEARCH, AUTHOR_SITES } from '../data/sites'
 
 const STATS = [
   { value: '2', label: 'Published Works' },
@@ -309,13 +310,32 @@ function About() {
             The questions continue.
           </h2>
           <p className="mx-auto mt-5 max-w-2xl font-sans text-base leading-relaxed text-pure-black/70 sm:text-lg">
-            Explore Mark Steffen’s books and discover a different perspective on
-            creation, life, death, purpose, and the human spirit.
+            Book purchases are on Amazon. Visit Mark&apos;s websites for more
+            about the author and the books — then explore editions in the store.
           </p>
-          <div className="mt-8 flex justify-center">
+          <div className="mx-auto mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+            {AUTHOR_SITES.map((site) => (
+              <a
+                key={site.id}
+                href={site.href}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-black/80 px-7 py-3.5 text-center font-sans text-sm font-bold uppercase tracking-[0.12em] text-pure-black transition hover:bg-black hover:text-white"
+              >
+                {site.label}
+              </a>
+            ))}
+            <a
+              href={AMAZON_AUTHOR_SEARCH}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-[#fc783c] px-7 py-3.5 text-center font-sans text-sm font-bold uppercase tracking-[0.12em] text-pure-black transition hover:bg-black hover:text-white"
+            >
+              Buy on Amazon
+            </a>
             <Link
               to="/shop/books"
-              className="w-full max-w-md rounded-full bg-black px-7 py-3.5 text-center font-sans text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-brand-orange"
+              className="rounded-full bg-black px-7 py-3.5 text-center font-sans text-sm font-bold uppercase tracking-[0.12em] text-white transition hover:bg-brand-orange"
             >
               Explore the Books
             </Link>

@@ -4,6 +4,7 @@ import PromoBar from './PromoBar'
 import Header from './Header'
 import Footer from './Footer'
 import CartDrawer from './CartDrawer'
+import BackgroundMusic from './BackgroundMusic'
 import { useCart } from '../context/CartContext'
 
 function Layout() {
@@ -25,6 +26,7 @@ function Layout() {
       </main>
       <Footer />
       <CartDrawer />
+      <BackgroundMusic />
     </div>
   )
 }
